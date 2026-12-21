@@ -25,7 +25,7 @@ namespace WarehouseApp.Services
                 throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
 
             // Намеренный дефект: граница 10 не включена в условие.
-            if (quantity > 10 && quantity < 50) return 5;
+            if (quantity >= 10 && quantity < 50) return 5;
             if (quantity >= 50) return 10;
             return 0;
         }

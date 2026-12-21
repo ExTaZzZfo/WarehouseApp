@@ -17,6 +17,16 @@ namespace WarehouseApp.Services
             return decimal.Round(price * (100 - percent) / 100m, 2, MidpointRounding.AwayFromZero);
         }
 
+
+        // PR-2: определение малого остатка.
+        public static bool IsLowStock(int quantity)
+        {
+            if (quantity < 0)
+                throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
+
+            return quantity >= 1 && quantity <= 5;
+        }
+
         public static string GetStockStatus(int quantity)
         {
             if (quantity < 0) throw new ArgumentException("Количество не может быть отрицательным.", nameof(quantity));

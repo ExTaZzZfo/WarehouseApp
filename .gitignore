@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+**/bin/
+**/obj/
+TestResults/
+*.user
+*.suo
+*.cache
+
+# Build outputs
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/

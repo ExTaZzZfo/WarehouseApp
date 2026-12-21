@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><UseWPF>true</UseWPF>
+    <RootNamespace>WarehouseApp</RootNamespace><AssemblyName>WarehouseApp</AssemblyName>
+    <LangVersion>7.3</LangVersion><Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="System.Configuration" /></ItemGroup>
+</Project>

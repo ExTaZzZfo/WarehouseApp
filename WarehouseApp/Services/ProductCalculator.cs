@@ -18,16 +18,48 @@ namespace WarehouseApp.Services
         }
 
 
-        // PR-1: скидка в зависимости от количества товара.
-        public static int GetDiscountPercentByQuantity(int quantity)
+// PR-1: скидка в зависимости от количества товара.
+public static int GetDiscountPercentByQuantity(int quantity)
+{
+    if (quantity < 0)
+        throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
+
+    if (quantity >= 10 && quantity < 50) return 5;
+    if (quantity >= 50) return 10;
+    return 0;
+}
+
+// PR-2: определение малого остатка.
+public static bool IsLowStock(int quantity)
+{
+    if (quantity < 0)
+        throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
+
+    return quantity >= 1 && quantity <= 5;
+}
         {
             if (quantity < 0)
                 throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
 
-            // Намеренный дефект: граница 10 не включена в условие.
-            if (quantity >= 10 && quantity < 50) return 5;
-            if (quantity >= 50) return 10;
-            return 0;
+// PR-1: скидка в зависимости от количества товара.
+public static int GetDiscountPercentByQuantity(int quantity)
+{
+    if (quantity < 0)
+        throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
+
+    if (quantity >= 10 && quantity < 50) return 5;
+    if (quantity >= 50) return 10;
+    return 0;
+}
+
+// PR-2: определение малого остатка.
+public static bool IsLowStock(int quantity)
+{
+    if (quantity < 0)
+        throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
+
+    return quantity >= 1 && quantity <= 5;
+}
         }
 
         public static string GetStockStatus(int quantity)

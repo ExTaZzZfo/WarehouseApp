@@ -15,5 +15,26 @@ namespace WarehouseApp.Tests
   [DataTestMethod][DataRow(0,"Нет в наличии")][DataRow(1,"Мало")][DataRow(5,"Мало")][DataRow(6,"В наличии")]
   public void GetStockStatus_VariousQuantities_ReturnsExpectedStatus(int quantity,string expected) { Assert.AreEqual(expected,ProductCalculator.GetStockStatus(quantity)); }
 
+
+  // PR-1: граничные значения скидки по количеству.
+  [DataTestMethod]
+  [DataRow(0, 0)]
+  [DataRow(9, 0)]
+  [DataRow(10, 5)]
+  [DataRow(49, 5)]
+  [DataRow(50, 10)]
+  [DataRow(51, 10)]
+  public void GetDiscountPercentByQuantity_BoundaryValues_ReturnsExpected(int quantity, int expected)
+  {
+   Assert.AreEqual(expected, ProductCalculator.GetDiscountPercentByQuantity(quantity));
+  }
+
+  [TestMethod]
+  public void GetDiscountPercentByQuantity_NegativeQuantity_ThrowsArgumentOutOfRangeException()
+  {
+   Assert.ThrowsException<ArgumentOutOfRangeException>(() => ProductCalculator.GetDiscountPercentByQuantity(-1));
+  }
+
+
  }
 }

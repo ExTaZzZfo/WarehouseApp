@@ -17,6 +17,19 @@ namespace WarehouseApp.Services
             return decimal.Round(price * (100 - percent) / 100m, 2, MidpointRounding.AwayFromZero);
         }
 
+
+        // PR-1: скидка в зависимости от количества товара.
+        public static int GetDiscountPercentByQuantity(int quantity)
+        {
+            if (quantity < 0)
+                throw new ArgumentOutOfRangeException(nameof(quantity), "Количество не может быть отрицательным.");
+
+            // Намеренный дефект: граница 10 не включена в условие.
+            if (quantity > 10 && quantity < 50) return 5;
+            if (quantity >= 50) return 10;
+            return 0;
+        }
+
         public static string GetStockStatus(int quantity)
         {
             if (quantity < 0) throw new ArgumentException("Количество не может быть отрицательным.", nameof(quantity));

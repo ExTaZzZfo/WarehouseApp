@@ -15,5 +15,24 @@ namespace WarehouseApp.Tests
   [DataTestMethod][DataRow(0,"Нет в наличии")][DataRow(1,"Мало")][DataRow(5,"Мало")][DataRow(6,"В наличии")]
   public void GetStockStatus_VariousQuantities_ReturnsExpectedStatus(int quantity,string expected) { Assert.AreEqual(expected,ProductCalculator.GetStockStatus(quantity)); }
 
+
+  // PR-2: контроль малого остатка.
+  [DataTestMethod]
+  [DataRow(0, false)]
+  [DataRow(1, true)]
+  [DataRow(5, true)]
+  [DataRow(6, false)]
+  public void IsLowStock_BoundaryValues_ReturnsExpected(int quantity, bool expected)
+  {
+   Assert.AreEqual(expected, ProductCalculator.IsLowStock(quantity));
+  }
+
+  [TestMethod]
+  public void IsLowStock_NegativeQuantity_ThrowsArgumentOutOfRangeException()
+  {
+   Assert.ThrowsException<ArgumentOutOfRangeException>(() => ProductCalculator.IsLowStock(-1));
+  }
+
+
  }
 }
